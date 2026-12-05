@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Software | إبراهيم خضر للبرمجة المرئية</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal for crisp Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#060913',
+                        cardBg: 'rgba(15, 23, 42, 0.65)',
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        },
+                        electric: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #060913;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-gold {
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.7));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .glass-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 15px 35px -10px rgba(14, 165, 233, 0.22);
+        }
+        /* Subtle tech grid background */
+        .bg-tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Text Gradients */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #7DD3FC 0%, #0EA5E9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
+</head>
+<body class="bg-tech-grid selection:bg-gold-500 selection:text-darkBg">
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="fixed top-[-10%] right-[-5%] w-[450px] h-[450px] bg-electric-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-darkBg shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-black text-xl tracking-wide text-white block leading-none">
+                            KING <span class="text-gold-400">SOFTWARE</span>
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">إبراهيم خضر للبرمجة المرئية</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#hero" class="text-slate-200 hover:text-gold-400 font-medium transition-colors">الرئيسية</a>
+                    <a href="#vision" class="text-slate-200 hover:text-gold-400 font-medium transition-colors">رؤيتنا</a>
+                    <a href="#services" class="text-slate-200 hover:text-gold-400 font-medium transition-colors">خدماتنا</a>
+                    <a href="#projects" class="text-slate-200 hover:text-gold-400 font-medium transition-colors">أعمالنا</a>
+                    <a href="#quote" class="text-slate-200 hover:text-gold-400 font-medium transition-colors">حاسبة المشاريع</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#quote" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-darkBg font-heading font-bold text-sm shadow-lg shadow-gold-500/20 transition-all">
+                        <span>اطلب مشروعك</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl glass text-slate-200 hover:text-gold-400">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#hero" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-gold-400 font-medium">الرئيسية</a>
+            <a href="#vision" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-gold-400 font-medium">رؤيتنا</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-gold-400 font-medium">خدماتنا</a>
+            <a href="#projects" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/60 hover:text-gold-400 font-medium">أعمالنا</a>
+            <a href="#quote" class="mobile-link block px-4 py-3 rounded-xl bg-gold-500 text-darkBg font-heading font-bold text-center mt-3">اطلب مشروعك الآن</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-gold text-gold-400 text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                        <span>هندسة برمجيات متكاملة • حلول مؤسسية ورقمية</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                        نصنع المستقبل الرقمي بـ
+                        <span class="text-gradient-gold block mt-2">البرمجة المرئية الاحترافية</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        مرحباً بكم في <strong class="text-white">King Software | إبراهيم خضر للبرمجة المرئية</strong>. نحول أفكارك ومتطلبات أعمالك إلى أنظمة سطح مكتب فائقة السرعة (<span class="text-electric-400 font-semibold">C# & Oracle</span>)، ومنصات ويب وتطبيقات ذكية مصممة بأعلى معايير الدقة والأمان.
+                    </p>
+
+                    <!-- Hero CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-darkBg font-heading font-extrabold text-base shadow-xl shadow-gold-500/25 flex items-center justify-center gap-3 transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>استكشف أعمالنا</span>
+                        </a>
+                        <a href="#quote" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass hover:border-electric-400/60 text-white font-heading font-bold text-base flex items-center justify-center gap-3 transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-rocket text-electric-400"></i>
+                            <span>اطلب مشروعك الآن</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-heading font-black text-gold-400">+100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400">هندسة برمجية نظيفة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-heading font-black text-electric-400">24/7</div>
+                            <div class="text-xs sm:text-sm text-slate-400">استقرار وأداء عالي</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-heading font-black text-white">C# / Web</div>
+                            <div class="text-xs sm:text-sm text-slate-400">حلول متعددة المنصات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Interactive Visual Card (Code & Architecture Preview) -->
+                <div class="lg:col-span-5 relative animate-float">
+                    <div class="glass rounded-3xl p-6 sm:p-8 border border-slate-700/60 shadow-2xl relative">
+                        <!-- Top Window Controls -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400" dir="ltr">KingSoftware.Core.cs</span>
+                        </div>
+
+                        <!-- Simulated Clean Code Snippet -->
+                        <div dir="ltr" class="font-mono text-xs sm:text-sm space-y-2.5 text-left overflow-x-auto">
+                            <p><span class="text-electric-400">namespace</span> <span class="text-gold-400">KingSoftware.Enterprise</span></p>
+                            <p class="text-slate-400">{</p>
+                            <p class="pl-4"><span class="text-purple-400">public class</span> <span class="text-emerald-400">VisualArchitect</span></p>
+                            <p class="pl-4 text-slate-400">{</p>
+                            <p class="pl-8 text-slate-300"><span class="text-electric-400">public string</span> Founder => <span class="text-amber-300">"Ibrahim Khader"</span>;</p>
+                            <p class="pl-8 text-slate-300"><span class="text-electric-400">public string[]</span> Stack => {</p>
+                            <p class="pl-12 text-amber-300">"C# .NET", "Oracle PL/SQL", "Full-Stack Web"</p>
+                            <p class="pl-8 text-slate-300">};</p>
+                            <p class="pl-8 pt-2"><span class="text-purple-400">public async Task</span> <span class="text-sky-300">BuildSolution</span>()</p>
+                            <p class="pl-8 text-slate-400">{</p>
+                            <p class="pl-12 text-emerald-400">// High Performance & Scalable UI</p>
+                            <p class="pl-12 text-slate-200"><span class="text-purple-400">await</span> System.DeployWithExcellence();</p>
+                            <p class="pl-8 text-slate-400">}</p>
+                            <p class="pl-4 text-slate-400">}</p>
+                            <p class="text-slate-400">}</p>
+                        </div>
+
+                        <!-- Floating Tech Badges -->
+                        <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap gap-2 justify-center">
+                            <span class="px-3 py-1 rounded-lg bg-electric-500/10 border border-electric-500/30 text-electric-400 text-xs font-semibold">C# & .NET</span>
+                            <span class="px-3 py-1 rounded-lg bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold">Oracle & SQL Server</span>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">Modern Web & PWA</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT / VISION SECTION -->
+    <section id="vision" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-8 sm:p-12 lg:p-14 border border-slate-800/80 relative overflow-hidden">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-gold-400 font-heading font-bold text-sm tracking-wider uppercase">رؤيتنا ومنهجيتنا</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-white leading-snug">
+                            التميز التقني وهندسة البرمجيات <span class="text-gradient-blue">المُفصّلة لأعمالك</span>
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed">
+                            في <strong class="text-white">King Software</strong> بقيادة المبرمج <strong class="text-gold-400">إبراهيم خضر</strong>، نؤمن أن البرمجيات الناجحة تجمع بين قوة البنية التحتية وسهولة الواجهة البصرية. نحن لا نكتب مجرد أكواد، بل نصمم حلولاً هندسية متكاملة ترفع كفاءة المؤسسات وتواكب النمو المستقبلي.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-3 gap-5">
+                        <!-- Pillar 1 -->
+                        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-gold-500/40 transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">معمارية نظيفة</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">تصميم قواعد بيانات وأكواد برمجية منظمة قابلة للتوسع والصيانة بمرونة عالية.</p>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-electric-500/40 transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-electric-500/15 text-electric-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">برمجة مرئية ذكية</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">واجهات مستخدم عصرية وبديهية تقلل وقت التدريب وتزيد إنتاجية فرق العمل.</p>
+                        </div>
+
+                        <!-- Pillar 3 -->
+                        <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-lg text-white mb-2">أمان وموثوقية</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">حماية متقدمة للبيانات وصلاحيات دقيقة تضمن استمرارية الأعمال دون انقطاع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES GRID -->
+    <section id="services" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-electric-400 font-heading font-bold text-sm">ماذا نقدم؟</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">خدمات برمجية <span class="text-gradient-gold">متكاملة وعالية الأداء</span></h2>
+                <p class="text-slate-400">نغطي دورة حياة تطوير البرمجيات بالكامل بدءاً من تحليل النظم وقواعد البيانات وحتى الإطلاق والدعم الفني.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="glass glass-hover rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-electric-500/20 to-electric-600/5 border border-electric-500/30 text-electric-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">تطوير أنظمة سطح المكتب</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            بناء أنظمة إدارية ومحاسبية متكاملة باستخدام <strong class="text-slate-200">C# و SQL Server</strong> بواجهات مرئية احترافية وسرعة استجابة فائقة.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-electric-400 font-semibold">
+                        <span>C# • .NET • SQL Server</span>
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass glass-hover rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-500/20 to-gold-600/5 border border-gold-500/30 text-gold-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">قواعد البيانات المؤسسية</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            تصميم وهندسة قواعد البيانات الضخمة وتطوير النماذج والتقارير الاحترافية عبر <strong class="text-slate-200">Oracle Forms & PL/SQL</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-gold-400 font-semibold">
+                        <span>Oracle • PL/SQL • ERP</span>
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass glass-hover rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-600/5 border border-sky-500/30 text-sky-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">تطوير الويب وتطبيقات PWA</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            برمجة منصات ويب تفاعلية متكاملة (Full-Stack) وتطبيقات ويب تقدمية (PWA) تعمل بسلاسة على جميع المتصفحات والأجهزة.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-sky-400 font-semibold">
+                        <span>Full-Stack • APIs • PWA</span>
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass glass-hover rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-600/5 border border-purple-500/30 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">تطبيقات الجوال وتجربة UI/UX</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            تصميم واجهات وتجربة مستخدم عصرية (UI/UX) وتحويل المنصات وتغليفها كتطبيقات هاتف ذكية سريعة وجذابة.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-purple-400 font-semibold">
+                        <span>Mobile Apps • UI/UX</span>
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS SHOWCASE -->
+    <section id="projects" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-3">
+                    <span class="text-gold-400 font-heading font-bold text-sm">معرض الإنجازات</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white">أبرز المشاريع والأنظمة <span class="text-gradient-blue">المُنفذة</span></h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="inline-flex p-1.5 rounded-2xl glass border border-slate-800 self-start md:self-auto" role="tablist">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl font-heading font-bold text-sm bg-gold-500 text-darkBg transition-all">
+                        الكل
+                    </button>
+                    <button data-filter="desktop" class="filter-btn px-5 py-2.5 rounded-xl font-heading font-bold text-sm text-slate-300 hover:text-white transition-all">
+                        أنظمة سطح المكتب
+                    </button>
+                    <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl font-heading font-bold text-sm text-slate-300 hover:text-white transition-all">
+                        تطبيقات الويب
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Project 1: KS Hotel -->
+                <article data-category="desktop" class="project-card glass glass-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800/90">
+                    <div>
+                        <!-- Visual Header Banner -->
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-amber-950/40 to-slate-900 p-6 flex items-center justify-between relative overflow-hidden border-b border-slate-800">
+                            <div class="z-10 space-y-2">
+                                <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold border border-gold-500/30">أنظمة سطح المكتب</span>
+                                <h3 class="text-2xl font-heading font-black text-white">نظام إدارة الفنادق المتكامل</h3>
+                                <p class="text-xs font-mono text-gold-400/90" dir="ltr">KS Hotel Management System</p>
+                            </div>
+                            <div class="w-20 h-20 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-4xl z-10">
+                                <i class="fa-solid fa-hotel"></i>
+                            </div>
+                            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl"></div>
+                        </div>
+
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                نظام متكامل لإدارة الفنادق والمنتجعات السياحية، يشمل إدارة الحجوزات الفورية، تسكين النزلاء، الفوترة الضريبية، إدارة الخدمات الفندقية، والتقارير المالية والإحصائية الدقيقة.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">C# .NET</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">SQL Server</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">تقارير مالية ذكية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-7 pb-7 pt-2 flex items-center justify-between">
+                        <button onclick="openProjectModal('ks-hotel')" class="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 font-heading font-bold text-sm transition-colors">
+                            <span>استعراض تفاصيل النظام</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="selectProjectForQuote('نظام إدارة الفنادق (KS Hotel)')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-gold-500 hover:text-darkBg text-slate-200 text-xs font-bold transition-all">
+                            اطلب نسخة مخصصة
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Wazifati -->
+                <article data-category="web" class="project-card glass glass-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800/90">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-sky-950/50 to-slate-900 p-6 flex items-center justify-between relative overflow-hidden border-b border-slate-800">
+                            <div class="z-10 space-y-2">
+                                <span class="px-3 py-1 rounded-full bg-electric-500/20 text-electric-400 text-xs font-bold border border-electric-500/30">تطبيقات الويب</span>
+                                <h3 class="text-2xl font-heading font-black text-white">منصة وظيفتي</h3>
+                                <p class="text-xs font-mono text-electric-400" dir="ltr">Wazifati AI Employment Platform</p>
+                            </div>
+                            <div class="w-20 h-20 rounded-2xl bg-electric-500/10 border border-electric-500/30 flex items-center justify-center text-electric-400 text-4xl z-10">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-electric-500/10 rounded-full blur-2xl"></div>
+                        </div>
+
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                منصة توظيف ذكية للعمل عن بُعد تربط أصحاب الأعمال بالكفاءات، مزودة بخوارزميات <strong class="text-white">الذكاء الاصطناعي للتنبؤ بالطلب الوظيفي</strong> مع تكامل مباشر لإشعارات وتواصل واتساب الفوري.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">Full-Stack Web</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">AI Forecasting</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">WhatsApp API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-7 pb-7 pt-2 flex items-center justify-between">
+                        <button onclick="openProjectModal('wazifati')" class="inline-flex items-center gap-2 text-electric-400 hover:text-electric-300 font-heading font-bold text-sm transition-colors">
+                            <span>استعراض تفاصيل المنصة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="selectProjectForQuote('منصة وظيفتي (Wazifati)')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-electric-500 hover:text-darkBg text-slate-200 text-xs font-bold transition-all">
+                            اطلب مشروعاً مشابهاً
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 3: Location App -->
+                <article data-category="web" class="project-card glass glass-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800/90">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-emerald-950/40 to-slate-900 p-6 flex items-center justify-between relative overflow-hidden border-b border-slate-800">
+                            <div class="z-10 space-y-2">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">تطبيقات الويب و PWA</span>
+                                <h3 class="text-2xl font-heading font-black text-white">تطبيق لوكيشن</h3>
+                                <p class="text-xs font-mono text-emerald-400" dir="ltr">Location Smart GPS Sharing</p>
+                            </div>
+                            <div class="w-20 h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-4xl z-10">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                        </div>
+
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                أداة ويب ذكية لمشاركة الموقع الجغرافي (GPS) بدقة عالية عبر روابط آمنة، مع إمكانية <strong class="text-white">التحكم بمدة صلاحية الرابط وانتهائه تلقائياً</strong> لحماية خصوصية المستخدمين.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">Geolocation API</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">Auto-Expiration</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">PWA Mobile</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-7 pb-7 pt-2 flex items-center justify-between">
+                        <button onclick="openProjectModal('location')" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-heading font-bold text-sm transition-colors">
+                            <span>استعراض تفاصيل التطبيق</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="selectProjectForQuote('تطبيق لوكيشن (Location)')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-darkBg text-slate-200 text-xs font-bold transition-all">
+                            اطلب مشروعاً مشابهاً
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 4: Task Manager Pro -->
+                <article data-category="desktop" class="project-card glass glass-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-slate-800/90">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-indigo-950/50 to-slate-900 p-6 flex items-center justify-between relative overflow-hidden border-b border-slate-800">
+                            <div class="z-10 space-y-2">
+                                <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-bold border border-purple-500/30">أنظمة سطح المكتب</span>
+                                <h3 class="text-2xl font-heading font-black text-white">محاكي إدارة المهام</h3>
+                                <p class="text-xs font-mono text-purple-400" dir="ltr">Task Manager Pro Monitor</p>
+                            </div>
+                            <div class="w-20 h-20 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-4xl z-10">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl"></div>
+                        </div>
+
+                        <div class="p-7 space-y-4">
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                أداة سطح مكتب متقدمة لمراقبة أداء النظام والعمليات الجارية (CPU, RAM, Processes) في الوقت الفعلي مع رسوم بيانية تفاعلية وتحكم كامل في المهام والموارد.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">C# System Diagnostics</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">Real-Time Charts</span>
+                                <span class="px-3 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs">Windows API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-7 pb-7 pt-2 flex items-center justify-between">
+                        <button onclick="openProjectModal('task-manager')" class="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 font-heading font-bold text-sm transition-colors">
+                            <span>استعراض تفاصيل الأداة</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button onclick="selectProjectForQuote('محاكي إدارة المهام (Task Manager Pro)')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-purple-500 hover:text-darkBg text-slate-200 text-xs font-bold transition-all">
+                            اطلب أداة مخصصة
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE QUOTE CALCULATOR & PROJECT REQUEST FORM -->
+    <section id="quote" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-gold-400 font-heading font-bold text-sm">ابدأ رحلتك الرقمية</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">حاسبة التقدير المبدئي <span class="text-gradient-gold">وطلب المشروع</span></h2>
+                <p class="text-slate-400">حدد نوع النظام المطلوب وحجم المشروع للحصول على تقدير فوري للتكلفة والمدة الزمنية، وأرسل طلبك مباشرة.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Interactive Cost & Timeline Estimator -->
+                <div class="lg:col-span-5 glass-gold rounded-3xl p-7 sm:p-8 space-y-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-gold-500/20">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-white">حاسبة التكلفة التقديرية</h3>
+                            <p class="text-xs text-slate-400">تتحدث الأرقام تلقائياً بناءً على اختياراتك</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Selector -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-200">1. اختر نوع الحل البرمجي:</label>
+                        <select id="calc-service" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:border-gold-400 focus:outline-none">
+                            <option value="450" data-days="14">نظام سطح مكتب (C# & SQL Server)</option>
+                            <option value="650" data-days="21">نظام قواعد بيانات مؤسسي (Oracle & PL/SQL)</option>
+                            <option value="550" data-days="18">منصة ويب متكاملة أو تطبيق PWA</option>
+                            <option value="400" data-days="12">تطبيق جوال وتصميم واجهات UI/UX</option>
+                        </select>
+                    </div>
+
+                    <!-- Scope Selector -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-200">2. نطاق وحجم المشروع:</label>
+                        <div class="grid grid-cols-3 gap-2.5" id="scope-options">
+                            <button type="button" data-multiplier="1" data-days-mult="1" class="scope-btn active py-3 px-2 rounded-xl border border-gold-500 bg-gold-500/20 text-gold-400 font-bold text-xs text-center transition-all">
+                                أساسي (MVP)
+                            </button>
+                            <button type="button" data-multiplier="1.6" data-days-mult="1.5" class="scope-btn py-3 px-2 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 font-bold text-xs text-center hover:border-slate-500 transition-all">
+                                متوسط / تجاري
+                            </button>
+                            <button type="button" data-multiplier="2.4" data-days-mult="2.2" class="scope-btn py-3 px-2 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 font-bold text-xs text-center hover:border-slate-500 transition-all">
+                                مؤسسي متكامل
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Extra Add-ons -->
+                    <div class="space-y-2.5">
+                        <label class="block text-sm font-bold text-slate-200">3. إضافات وميزات اختيارية:</label>
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700">
+                            <div class="flex items-center gap-2.5">
+                                <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4" value="120" data-days="3">
+                                <span class="text-sm text-slate-300">ربط إشعارات واتساب / SMS</span>
+                            </div>
+                            <span class="text-xs font-mono text-gold-400">+$120</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800 cursor-pointer hover:border-slate-700">
+                            <div class="flex items-center gap-2.5">
+                                <input type="checkbox" class="addon-check accent-amber-500 w-4 h-4" value="150" data-days="4">
+                                <span class="text-sm text-slate-300">لوحة تحليلات وتقارير متقدمة</span>
+                            </div>
+                            <span class="text-xs font-mono text-gold-400">+$150</span>
+                        </label>
+                    </div>
+
+                    <!-- Estimated Output Card -->
+                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-gold-500/30 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">التكلفة التقديرية المبدئية</span>
+                            <span id="est-price" class="text-3xl font-heading font-black text-gold-400" dir="ltr">$450</span>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-xs text-slate-400 block">المدة المتوقعة</span>
+                            <span id="est-days" class="text-lg font-heading font-bold text-electric-400">~ 14 يوم عمل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Inquiry Form -->
+                <div class="lg:col-span-7 glass rounded-3xl p-7 sm:p-9 border border-slate-800">
+                    <form id="project-form" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-sm font-semibold text-slate-300 mb-2">الاسم الكامل / الجهة *</label>
+                                <input type="text" id="client-name" required placeholder="مثال: أحمد محمد - شركة الأفق" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:border-electric-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="client-phone" class="block text-sm font-semibold text-slate-300 mb-2">رقم الواتساب أو الهاتف *</label>
+                                <input type="tel" id="client-phone" required placeholder="+967 7XX XXX XXX" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 text-right focus:border-electric-400 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-email" class="block text-sm font-semibold text-slate-300 mb-2">البريد الإلكتروني</label>
+                                <input type="email" id="client-email" placeholder="name@domain.com" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 text-right focus:border-electric-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="selected-summary" class="block text-sm font-semibold text-slate-300 mb-2">التقدير المختار من الحاسبة</label>
+                                <input type="text" id="selected-summary" readonly class="w-full px-4 py-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-gold-400 font-semibold text-sm focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="project-details" class="block text-sm font-semibold text-slate-300 mb-2">تفاصيل وفكرة المشروع *</label>
+                            <textarea id="project-details" rows="4" required placeholder="اشرح باختصار متطلبات النظام، عدد المستخدمين، أو الميزات الأساسية التي ترغب بتنفيذها..." class="w-full px-4 py-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-white placeholder-slate-500 focus:border-electric-400 focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-electric-500 to-electric-600 hover:from-electric-400 hover:to-electric-500 text-darkBg font-heading font-black text-base shadow-lg shadow-electric-500/25 flex items-center justify-center gap-3 transition-all">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>إرسال طلب المشروع إلى King Software</span>
+                        </button>
+                    </form>
+
+                    <!-- Instant Confirmation Feedback Message Box -->
+                    <div id="form-feedback" class="hidden mt-6 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-xl text-white">تم استلام طلبك بنجاح!</h4>
+                        <p id="feedback-text" class="text-sm text-slate-300 leading-relaxed"></p>
+                        <button type="button" onclick="resetQuoteForm()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition-colors">
+                            إرسال طلب آخر
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 pt-14 pb-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800/80">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-darkBg">
+                            <i class="fa-solid fa-crown text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-heading font-black text-lg text-white block leading-none">KING SOFTWARE</span>
+                            <span class="text-xs text-gold-400">إبراهيم خضر للبرمجة المرئية</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        شريكك التقني الموثوق لتطوير أنظمة سطح المكتب المؤسسية، قواعد بيانات أوراكل، ومنصات الويب والتطبيقات الذكية.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#vision" class="hover:text-gold-400 transition-colors">رؤيتنا ومنهجية العمل</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">الخدمات البرمجية</a></li>
+                        <li><a href="#projects" class="hover:text-gold-400 transition-colors">معرض المشاريع والأنظمة</a></li>
+                        <li><a href="#quote" class="hover:text-gold-400 transition-colors">حاسبة التكلفة وطلب مشروع</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Direct Contact -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">تواصل معنا</h4>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-code text-electric-400"></i>
+                            <span>تطوير الأنظمة والبرمجيات الخاصة</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <span dir="ltr">contact@kingsoftware.dev</span>
+                        </p>
+                        <div class="flex items-center gap-3 pt-2">
+                            <a href="#quote" aria-label="GitHub" class="w-10 h-10 rounded-xl glass hover:border-gold-400 flex items-center justify-center text-slate-300 hover:text-gold-400 transition-all">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="#quote" aria-label="LinkedIn" class="w-10 h-10 rounded-xl glass hover:border-electric-400 flex items-center justify-center text-slate-300 hover:text-electric-400 transition-all">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            <a href="#quote" aria-label="WhatsApp" class="w-10 h-10 rounded-xl glass hover:border-emerald-400 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition-all">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© <span id="current-year"></span> جميع الحقوق محفوظة لـ <strong class="text-slate-300">King Software - إبراهيم خضر للبرمجة المرئية</strong>.</p>
+                <p>صُنع بشغف ودقة هندسية عالية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAILS INTERACTIVE MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="glass rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-700 shadow-2xl relative animate-fadeIn">
+            <button onclick="closeProjectModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div id="modal-content" class="space-y-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        // 1. Set Current Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Navbar Scroll Glass Effect & Mobile Menu Toggle
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('glass', 'border-slate-800/80', 'shadow-lg');
+            } else {
+                navbar.classList.remove('glass', 'border-slate-800/80', 'shadow-lg');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Projects Category Filter Tabs
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styling
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-gold-500', 'text-darkBg');
+                    b.classList.add('text-slate-300');
+                });
+                btn.classList.add('active', 'bg-gold-500', 'text-darkBg');
+                btn.classList.remove('text-slate-300');
+
+                const filterValue = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filterValue === 'all' || category === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Project Details Modal Data & Handlers
+        const projectsData = {
+            'ks-hotel': {
+                badge: 'أنظمة سطح المكتب وقواعد البيانات',
+                title: 'نظام إدارة الفنادق المتكامل (KS Hotel)',
+                subtitle: 'حل برمجي شامل لإدارة العمليات الفندقية والمحاسبية',
+                description: 'تم تطوير نظام KS Hotel باستخدام لغة C# وقاعدة بيانات SQL Server لتوفير تجربة إدارة سلسة وسريعة لموظفي الاستقبال والإدارة المالية في الفنادق والوحدات السكنية.',
+                features: [
+                    'خريطة تفاعلية لحالة الغرف والأجنحة (شاغرة، محجوزة، تحت الصيانة).',
+                    'إصدار فواتير النزلاء وإدارة العهد والمدفوعات والعملات المتعددة.',
+                    'نظام صلاحيات متدرج للمستخدمين مع سجل مراقبة كامل للعمليات.',
+                    'تقارير إشغال وإيرادات يومية وشهرية قابلة للتصدير والطباعة.'
+                ],
+                tech: ['C# .NET', 'SQL Server', 'Crystal Reports', 'Windows Desktop']
+            },
+            'wazifati': {
+                badge: 'منصات الويب والذكاء الاصطناعي',
+                title: 'منصة وظيفتي (Wazifati)',
+                subtitle: 'منصة التوظيف الذكية للعمل عن بُعد والتنبؤ بسوق العمل',
+                description: 'منصة ويب متكاملة تربط الشركات بالمحترفين المستقلين والباحثين عن عمل عن بُعد، مع محرك تحليل بيانات للتنبؤ بالمهارات الأكثر طلباً وتكامل فوري مع واتساب.',
+                features: [
+                    'نموذج ذكاء اصطناعي لتحليل اتجاهات التوظيف والتنبؤ بالطلب المستقبلي.',
+                    'إشعارات وتنبيهات فورية للمرشحين وأصحاب العمل عبر WhatsApp API.',
+                    'نظام مطابقة ذكي بين السير الذاتية ومتطلبات الوظائف المعلنة.',
+                    'لوحة تحكم شاملة لإدارة الطلبات والمقابلات والتقييمات.'
+                ],
+                tech: ['Full-Stack Web', 'AI Demand Forecasting', 'WhatsApp Integration', 'REST API']
+            },
+            'location': {
+                badge: 'تطبيقات الويب التقدمية (PWA)',
+                title: 'تطبيق لوكيشن (Location)',
+                subtitle: 'أداة ذكية وآمنة لمشاركة المواقع الجغرافية المؤقتة',
+                description: 'تطبيق ويب خفيف وسريع يتيح للمستخدمين إنشاء روابط لمشاركة مواقعهم الجغرافية بدقة عالية مع خيارات تحكم متقدمة في الخصوصية ومدة الصلاحية.',
+                features: [
+                    'تحديد الموقع الجغرافي بدقة GPS عالية عبر المتصفح دون الحاجة لتثبيت معقد.',
+                    'مؤقت انتهاء صلاحية تلقائي للرابط (15 دقيقة، ساعة، أو 24 ساعة).',
+                    'توجيه مباشر إلى خرائط جوجل وأبل بنقرة واحدة للمستلم.',
+                    'تصميم متجاوب بالكامل يعمل كتطبيق هاتف (PWA).'
+                ],
+                tech: ['HTML5 Geolocation', 'JavaScript', 'Maps Integration', 'PWA']
+            },
+            'task-manager': {
+                badge: 'أدوات النظام والبرمجة المرئية',
+                title: 'محاكي إدارة المهام (Task Manager Pro)',
+                subtitle: 'أداة مراقبة وتحليل أداء موارد النظام في الوقت الفعلي',
+                description: 'تطبيق سطح مكتب احترافي يحاكي مدير مهام النظام المتقدم، مصمم لمراقبة استهلاك المعالج والذاكرة والعمليات النشطة بدقة عالية.',
+                features: [
+                    'مراقبة لحظية لنسبة استهلاك المعالج (CPU) والذاكرة العشوائية (RAM).',
+                    'عرض تفصيلي للعمليات الجارية (Processes) مع إمكانية إدارتها وإنهائها.',
+                    'رسوم بيانية حية لتتبع استقرار النظام والأداء.',
+                    'واجهة داكنة عصرية مريحة للعين وسريعة الاستجابة.'
+                ],
+                tech: ['C# .NET', 'System.Diagnostics', 'Real-Time Visualization', 'WinForms/WPF']
+            }
+        };
+
+        function openProjectModal(projectId) {
+            const data = projectsData[projectId];
+            if (!data) return;
+
+            const content = `
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold border border-gold-500/30">${data.badge}</span>
+                <div>
+                    <h3 class="text-2xl sm:text-3xl font-heading font-black text-white">${data.title}</h3>
+                    <p class="text-sm text-electric-400 mt-1">${data.subtitle}</p>
+                </div>
+                <p class="text-slate-300 text-sm leading-relaxed">${data.description}</p>
+                <div class="space-y-2.5">
+                    <h4 class="font-heading font-bold text-white text-sm">أبرز المميزات والخصائص:</h4>
+                    <ul class="space-y-2">
+                        ${data.features.map(f => `
+                            <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                                <i class="fa-solid fa-circle-check text-gold-400 mt-1 text-xs"></i>
+                                <span>${f}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap gap-2">
+                        ${data.tech.map(t => `<span class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono">${t}</span>`).join('')}
+                    </div>
+                    <button onclick="closeProjectModal(); selectProjectForQuote('${data.title}')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-darkBg font-heading font-bold text-xs transition-colors">
+                        اطلب نظاماً مشابهاً
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('modal-content').innerHTML = content;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+
+        // 5. Interactive Quote Calculator Logic
+        const calcService = document.getElementById('calc-service');
+        const scopeBtns = document.querySelectorAll('.scope-btn');
+        const addonChecks = document.querySelectorAll('.addon-check');
+        const estPriceEl = document.getElementById('est-price');
+        const estDaysEl = document.getElementById('est-days');
+        const selectedSummaryInput = document.getElementById('selected-summary');
+
+        let currentScopeMult = 1;
+        let currentDaysMult = 1;
+        let currentScopeLabel = 'أساسي (MVP)';
+
+        function updateCalculator() {
+            const selectedOption = calcService.options[calcService.selectedIndex];
+            const basePrice = parseFloat(selectedOption.value);
+            const baseDays = parseInt(selectedOption.getAttribute('data-days'));
+            const serviceName = selectedOption.text;
+
+            let addonsPrice = 0;
+            let addonsDays = 0;
+            addonChecks.forEach(chk => {
+                if (chk.checked) {
+                    addonsPrice += parseFloat(chk.value);
+                    addonsDays += parseInt(chk.getAttribute('data-days'));
+                }
+            });
+
+            const totalPrice = Math.round((basePrice * currentScopeMult) + addonsPrice);
+            const totalDays = Math.round((baseDays * currentDaysMult) + addonsDays);
+
+            estPriceEl.textContent = `$${totalPrice}`;
+            estDaysEl.textContent = `~ ${totalDays} يوم عمل`;
+            selectedSummaryInput.value = `${serviceName} | ${currentScopeLabel} (~$${totalPrice})`;
+        }
+
+        calcService.addEventListener('change', updateCalculator);
+
+        scopeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                scopeBtns.forEach(b => {
+                    b.classList.remove('active', 'border-gold-500', 'bg-gold-500/20', 'text-gold-400');
+                    b.classList.add('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+                });
+                btn.classList.add('active', 'border-gold-500', 'bg-gold-500/20', 'text-gold-400');
+                btn.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+
+                currentScopeMult = parseFloat(btn.getAttribute('data-multiplier'));
+                currentDaysMult = parseFloat(btn.getAttribute('data-days-mult'));
+                currentScopeLabel = btn.textContent.trim();
+                updateCalculator();
+            });
+        });
+
+        addonChecks.forEach(chk => chk.addEventListener('change', updateCalculator));
+
+        // Helper to jump from project card to quote form
+        function selectProjectForQuote(projectTitle) {
+            const detailsField = document.getElementById('project-details');
+            detailsField.value = `أرغب في الاستفسار وطلب عرض سعر لتنفيذ مشروع مشابه لـ: ${projectTitle}.\nالمتطلبات الإضافية: `;
+            document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => detailsField.focus(), 600);
+        }
+
+        // Initialize calculator on load
+        updateCalculator();
+
+        // 6. Form Submission & Instant Confirmation Feedback
+        const projectForm = document.getElementById('project-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const feedbackText = document.getElementById('feedback-text');
+
+        projectForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientName = document.getElementById('client-name').value.trim();
+            const summary = selectedSummaryInput.value;
+
+            projectForm.classList.add('hidden');
+            feedbackText.innerHTML = `شكراً لك <strong class="text-white">${clientName}</strong>. تم تسجيل طلبك بخصوص (<span class="text-gold-400">${summary}</span>)، وسيقوم فريق <strong class="text-white">King Software</strong> بالتواصل معك قريباً لمناقشة التفاصيل الفنية.`;
+            formFeedback.classList.remove('hidden');
+        });
+
+        function resetQuoteForm() {
+            projectForm.reset();
+            updateCalculator();
+            formFeedback.classList.add('hidden');
+            projectForm.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
